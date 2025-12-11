@@ -1,0 +1,104 @@
+let rotateValue = 0;
+let circleY=[];
+let circleV=[];    
+let gravity = 0.04; 
+
+function setup() {
+  createCanvas(600, 600);
+  noStroke()
+  for (let i = 0; i < 50; i++){
+    circleY[i] = random(-2500,0);
+    circleV[i] = 0;            
+  }
+}
+
+function draw() {
+  background(220);
+  drawPib(mouseX,mouseY);
+  rotateValue = sin(map(frameCount % 30, 0, 29, 0,TWO_PI))*20
+  let r = random(256); 
+  let g = random(256);
+  let b = random(256);
+  
+  fill(r, g, b);
+  
+  for(let i=0; i<circleY.length; i++){
+    let circleX = width*i/circleY.length;
+    
+    circle(circleX, circleY[i], 25)
+    circleV[i] += gravity;   
+    circleY[i] += circleV[i];
+
+    if( pibHeadCollision(circleX, circleY[i]) || pibLeftFootCollision(circleX, circleY[i]) || pibRightFootCollision(circleX,circleY[i])) {
+      circleV[i] = -circleV[i]
+    }
+   
+    if(circleY[i] > 600){
+      circleY[i] = random(-2500,0);
+      circleV[i] = 0;    
+    }
+
+  }
+   interact()
+}
+
+function drawPib(x,y){
+  push();
+  translate(x,y);
+  fill('grey');
+  rect(50,100,100,115);
+  circle(100,100,100,);
+  fill('black');
+  circle(75,75,15);
+  circle(100,64,15);
+  circle(125,75,15);
+  fill('grey');
+
+  push()
+  translate(50,110)
+  rotate(radians(rotateValue))
+  ellipse(0, 0, 80, 30);
+  pop()
+
+  push()
+  translate(50,200)
+  rotate(radians(rotateValue))
+  ellipse(0, 0, 80, 30);
+  pop()
+
+  push()
+  translate(155,110)
+  rotate(radians(rotateValue))
+  ellipse(0, 0, 80, 30);
+  pop()
+
+  push()
+  translate(150,200)
+  rotate(radians(rotateValue))
+  ellipse(0, 0, 80, 30);
+  pop()
+
+  triangle(150,200,50,200, 100,300);
+  pop();
+}
+
+function interact() {
+  gravity = map( mouseY, 0, 400, 0.5, 0.001)
+
+
+}
+
+function pibHeadCollision( x, y ) {
+  return dist(x,y,mouseX+100,mouseY+100) < 62.5
+} 
+
+function pibLeftFootCollision(x,y) {
+  return x > mouseX + 20 && x < mouseX + 50 &&  y > mouseY + 90 && y < mouseY + 110 
+}
+function pibRightFootCollision(x,y) {
+  return x > mouseX + 155 && x < mouseX + 185 &&  y > mouseY + 90 && y < mouseY + 110 
+  
+  
+   
+  
+}
